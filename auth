@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador QR</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+
+  <h1>Generador de Código QR</h1>
+
+  <input type="text" id="url" placeholder="Escribe un enlace" size="40">
+  <button onclick="generarQR()">Generar</button>
+
+  <br><br>
+  <canvas id="qr"></canvas>
+
+  <script>
+    function generarQR() {
+      const url = document.getElementById("url").value;
+      const canvas = document.getElementById("qr");
+
+      QRCode.toCanvas(canvas, url, function (error) {
+        if (error) console.error(error);
+      });
+    }
+  </script>
+
+</body>
+</html>
